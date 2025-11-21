@@ -11,6 +11,8 @@ def get_source_type(input_source):
         return 'libcamera'
     elif input_source.startswith('0x'):
         return 'ximage'
+    elif input_source.startswith('user_appsrc'):
+        return 'user_appsrc'
     else:
         return 'file'
 
@@ -94,6 +96,12 @@ def SOURCE_PIPELINE(video_source, video_width=640, video_height=640, video_forma
             f'ximagesrc xid={video_source} ! '
             f'{QUEUE(name=f"{name}queue_scale_")} ! '
             f'videoscale ! '
+        )
+    elif source_type == 'user_appsrc':
+        source_element = (
+            f'appsrc name=user_appsrc is-live=true leaky-type=downstream max-buffers=3 ! '
+            # 'videoflip name=videoflip video-direction=horiz ! '
+            f'video/x-raw, format={video_format}, width={video_width}, height={video_height} ! '
         )
     else:
         source_element = (
