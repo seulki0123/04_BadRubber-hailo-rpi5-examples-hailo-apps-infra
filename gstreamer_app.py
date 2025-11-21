@@ -67,7 +67,7 @@ def dummy_callback(pad, info, user_data):
 # GStreamerApp class
 # -----------------------------------------------------------------------------------------------
 class GStreamerApp:
-    def __init__(self, args, user_data: app_callback_class, width, height):
+    def __init__(self, args, user_data: app_callback_class, width, height, video_sink="fakesink"):
         # Set the process title
         setproctitle.setproctitle("Hailo Python App")
 
@@ -96,7 +96,7 @@ class GStreamerApp:
                 self.video_source = self.video_source[0]
         self.source_type = get_source_type(self.video_source)
         self.user_data = user_data
-        self.video_sink = "autovideosink"
+        self.video_sink = video_sink
         self.pipeline = None
         self.loop = None
         self.threads = []
