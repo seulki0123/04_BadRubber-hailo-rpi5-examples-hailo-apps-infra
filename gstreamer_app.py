@@ -67,7 +67,7 @@ def dummy_callback(pad, info, user_data):
 # GStreamerApp class
 # -----------------------------------------------------------------------------------------------
 class GStreamerApp:
-    def __init__(self, args, user_data: app_callback_class):
+    def __init__(self, args, user_data: app_callback_class, width, height):
         # Set the process title
         setproctitle.setproctitle("Hailo Python App")
 
@@ -105,8 +105,8 @@ class GStreamerApp:
 
         # Set Hailo parameters; these parameters should be set based on the model used
         self.batch_size = 1
-        self.video_width = 1280
-        self.video_height = 720
+        self.video_width = width
+        self.video_height = height
         self.video_format = "RGB"
         self.hef_path = None
         self.app_callback = None
